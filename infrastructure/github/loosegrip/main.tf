@@ -30,13 +30,19 @@ resource "github_repository" "this" {
   squash_merge_commit_title   = "PR_TITLE"
   squash_merge_commit_message = "PR_BODY"
 
-  # ADR-0004 GitHub layer.
-  security_and_analysis {
-    secret_scanning {
-      status = "enabled"
-    }
-    secret_scanning_push_protection {
-      status = "enabled"
+  # ADR-0004 GitHub layer. Secret scanning cannot be enabled while the
+  # repository is private on this plan (GitHub returns 422), so the first
+  # apply runs with -var enable_secret_scanning=false and a second apply
+  # turns it on. See README.md.
+  dynamic "security_and_analysis" {
+    for_each = var.enable_secret_scanning ? [1] : []
+    content {
+      secret_scanning {
+        status = "enabled"
+      }
+      secret_scanning_push_protection {
+        status = "enabled"
+      }
     }
   }
 
