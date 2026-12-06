@@ -16,4 +16,4 @@ We record significant decisions as ADRs, using the [MADR](https://adr.github.io/
 | [0000](0000-record-architecture-decisions.md) | Record architecture decisions | accepted |
 | [0001](0001-aws-organizational-unit-for-loosegrip.md) | Dedicated AWS Organizations OU for loosegrip | accepted |
 | [0002](0002-terraform-and-remote-state.md) | Terraform with S3 remote state for infrastructure as code | accepted |
-| [0003](0003-ci-and-repository-settings-as-code.md) | CI with GitHub Actions and repository settings as code | proposed |
+| [0003](0003-ci-and-repository-settings-as-code.md) | CI with GitHub Actions and repository settings as code | accepted |
