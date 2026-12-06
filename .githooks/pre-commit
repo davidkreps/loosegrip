@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Local hooks can be skipped, so CI re-scans everything; this just fails fast.
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is required (brew install gitleaks). Refusing to commit unscanned." >&2
+  exit 1
+fi
+
+exec gitleaks git --staged --redact --no-banner --config "$(git rev-parse --show-toplevel)/.gitleaks.toml"

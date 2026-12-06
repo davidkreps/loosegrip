@@ -32,6 +32,13 @@ aws sso login --profile loosegrip-management
 export AWS_PROFILE=loosegrip-management
 ```
 
+Enable the local secret-scan hook once per clone (requires `gitleaks`; see [ADR-0004](docs/adr/0004-secret-and-leak-prevention-for-a-public-repo.md)):
+
+```sh
+brew install gitleaks
+git config core.hooksPath .githooks
+```
+
 Then follow, in order:
 
 1. [`infrastructure/bootstrap/state-backend/README.md`](infrastructure/bootstrap/state-backend/README.md)
