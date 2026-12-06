@@ -1,6 +1,6 @@
 # 0003. CI with GitHub Actions and repository settings as code
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-06
 
 ## Context and problem statement
