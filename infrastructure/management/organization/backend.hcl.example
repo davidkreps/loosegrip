@@ -1,0 +1,3 @@
+# Copy to backend.hcl (git-ignored) and fill in the bucket from
+# `terraform output bucket_name` in infrastructure/bootstrap/state-backend.
+bucket = "loosegrip-terraform-state-<management-account-id>"
