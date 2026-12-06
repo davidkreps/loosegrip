@@ -9,6 +9,12 @@ We record significant decisions as ADRs, using the [MADR](https://adr.github.io/
 3. On merge, set status to `accepted`.
 4. ADRs are immutable once accepted, apart from status. To change a decision, write a new ADR and mark the old one `superseded by ADR-NNNN`.
 
+## What status means
+
+An ADR's status records the state of the **decision** only (`proposed`, `accepted`, and so on). It does not say whether the decision has been implemented: `accepted` does not mean built or applied.
+
+Implementation state is not tracked by hand, because a hand-kept record drifts. The real systems are the source of truth: `terraform plan` for infrastructure, the files and passing CI for repository tooling, and read-only queries for the rest. A `scripts/status` check that asks those systems directly is planned.
+
 ## Index
 
 | ADR | Title | Status |
