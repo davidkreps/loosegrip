@@ -15,3 +15,9 @@ variable "required_check" {
   type        = string
   default     = "ci"
 }
+
+variable "enable_secret_scanning" {
+  description = "Manage secret scanning and push protection. Must be false on the first apply, while the repository is still private, and true afterwards."
+  type        = bool
+  default     = true
+}
