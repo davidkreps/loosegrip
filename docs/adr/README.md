@@ -1,0 +1,18 @@
+# Architecture Decision Records
+
+We record significant decisions as ADRs, using the [MADR](https://adr.github.io/madr/) format. See [ADR-0000](0000-record-architecture-decisions.md) for why and how.
+
+## Process
+
+1. Copy [`template.md`](template.md) to `NNNN-short-title.md` using the next unused number.
+2. Set status to `proposed`, open a pull request, and discuss there.
+3. On merge, set status to `accepted`.
+4. ADRs are immutable once accepted, apart from status. To change a decision, write a new ADR and mark the old one `superseded by ADR-NNNN`.
+
+## Index
+
+| ADR | Title | Status |
+|-----|-------|--------|
+| [0000](0000-record-architecture-decisions.md) | Record architecture decisions | accepted |
+| [0001](0001-aws-organizational-unit-for-loosegrip.md) | Dedicated AWS Organizations OU for loosegrip | accepted |
+| [0002](0002-terraform-and-remote-state.md) | Terraform with S3 remote state for infrastructure as code | accepted |

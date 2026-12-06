@@ -1,1 +1,42 @@
 # loosegrip
+
+Source for [loosegrip.com](https://loosegrip.com): a personal homepage that will become a jumping-off point for other personal projects.
+
+This project is built in the open. Infrastructure, decisions, and process are all in this repository so the reasoning is as visible as the result.
+
+## Repository layout
+
+```
+.
+├── docs/
+│   └── adr/                  # Architecture Decision Records (start at docs/adr/README.md)
+└── infrastructure/
+    ├── bootstrap/
+    │   └── state-backend/    # One-time: S3 bucket for Terraform remote state
+    └── management/
+        └── organization/     # AWS Organizations: the `loosegrip` OU (and, later, its children)
+```
+
+Infrastructure is grouped by the AWS account that owns it (`management/`, later e.g. `prod/`), then by stack. Each stack is an independent Terraform root module with its own state.
+
+## Decisions
+
+All significant decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md).
+
+## Getting started
+
+Prerequisites: Terraform >= 1.10 (see `.terraform-version`) and the AWS CLI configured for IAM Identity Center (SSO). Do not use long-lived IAM user access keys.
+
+```sh
+aws sso login --profile loosegrip-management
+export AWS_PROFILE=loosegrip-management
+```
+
+Then follow, in order:
+
+1. [`infrastructure/bootstrap/state-backend/README.md`](infrastructure/bootstrap/state-backend/README.md)
+2. [`infrastructure/management/organization/README.md`](infrastructure/management/organization/README.md)
+
+## Security
+
+Please report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
