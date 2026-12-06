@@ -32,3 +32,8 @@ backend.hcl
 
 # Claude Code personal overrides
 .claude/settings.local.json
+
+# Terraform variable files (use *.tfvars.example for templates)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example

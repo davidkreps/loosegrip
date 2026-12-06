@@ -1,0 +1,21 @@
+# Extends the default ruleset. Keep exceptions out of this file unless a
+# finding is a proven false positive, and say why next to it.
+title = "loosegrip gitleaks config"
+
+[extend]
+useDefault = true
+
+# Project-specific: AWS account IDs are not secret per AWS, but they aid
+# targeting and do not belong in a public repo. Account IDs live in SSO
+# config and untracked backend.hcl, never in tracked files.
+[[rules]]
+id = "aws-account-id-in-arn"
+description = "AWS account ID inside an ARN"
+regex = '''arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:\d{12}:'''
+keywords = ["arn:aws"]
+
+[[rules]]
+id = "aws-account-id-assignment"
+description = "AWS account ID assigned to an account-ID-like name"
+regex = '''(?i)(account[_-]?id|aws[_-]?account)["']?\s*[:=]\s*["']?\d{12}\b'''
+keywords = ["account"]

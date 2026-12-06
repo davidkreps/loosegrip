@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# PreToolUse hook (Write|Edit): block writes whose new content looks like a
+# secret or an AWS account identifier. Reads the hook JSON on stdin; exit 2
+# blocks and feeds stderr back to Claude. See ADR-0004.
+set -euo pipefail
+
+input=$(cat)
+text=$(jq -r '[.tool_input.content, .tool_input.new_string] | map(select(. != null)) | join("\n")' <<<"$input")
+[ -z "$text" ] && exit 0
+
+patterns=(
+  'AKIA[0-9A-Z]{16}'
+  'ASIA[0-9A-Z]{16}'
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+  'gh[pousr]_[A-Za-z0-9]{30,}'
+  'github_pat_[A-Za-z0-9_]{30,}'
+  'xox[abprs]-[A-Za-z0-9-]{10,}'
+  'arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:'
+  '(account[_-]?id|aws[_-]?account)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[0-9]{12}\b'
+  'aws_secret_access_key[[:space:]]*[:=]'
+)
+
+for p in "${patterns[@]}"; do
+  if grep -qiE -- "$p" <<<"$text"; then
+    echo "Blocked: content matches a secret/account-ID pattern ($p). This repo is public (ADR-0004). Use a variable, SSO config, or an untracked file instead." >&2
+    exit 2
+  fi
+done
