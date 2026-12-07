@@ -8,11 +8,17 @@ This project is built in the open. Infrastructure, decisions, and process are al
 
 ```
 .
+├── .claude/                  # Agent settings (deny rules) and hooks
+├── .githooks/                # Local pre-commit secret scan
+├── .github/                  # CI workflow and Dependabot
 ├── docs/
-│   └── adr/                  # Architecture Decision Records (start at docs/adr/README.md)
+│   ├── adr/                  # Architecture Decision Records (start at docs/adr/README.md)
+│   └── harness/              # Inventory of agent tooling and its review dates
 └── infrastructure/
     ├── bootstrap/
     │   └── state-backend/    # One-time: S3 bucket for Terraform remote state
+    ├── github/
+    │   └── loosegrip/        # This repository's settings and `main` ruleset
     └── management/
         └── organization/     # AWS Organizations: the `loosegrip` OU (and, later, its children)
 ```
