@@ -39,14 +39,18 @@ Always confirm with David before: `terraform apply` or any change to live AWS, `
 ## Repo map
 
 - `docs/adr/`: Architecture Decision Records (see its README).
-- `infrastructure/`: Terraform, grouped by owning AWS account, then stack.
-- `.claude/`: harness config (to be built; see the open items below).
+- `infrastructure/`: Terraform, grouped by owning account, then stack (`github/` holds repo settings and the `main` ruleset).
+- `.claude/`: project settings (deny rules) and hooks; `.githooks/`: local pre-commit secret scan.
+- `.github/`: CI (`ci` is the required check) and Dependabot.
+- `docs/harness/INVENTORY.md`: what the harness contains and when it was last reviewed.
+
+The repo is **public**. Never write secrets, account IDs, or ARNs into it; hooks and CI enforce this (ADR-0004). ADR status records the decision, not whether it is implemented; check the real systems.
 
 ## Status and open items
 
-The initial scaffold (ADRs 0000-0002 and the `infrastructure/` Terraform) is provisional and may be replaced. Open design questions to resolve, each with a recommendation from you and an ADR:
+Not yet applied: the AWS stacks (`bootstrap/state-backend`, `management/organization`). Applied: the GitHub stack (local state until the S3 backend exists). The AWS Terraform is provisional and may be replaced. Open design questions to resolve, each with a recommendation from you and an ADR:
 
 1. How child projects inherit this setup (shared plugin/marketplace vs. template repo vs. monorepo).
 2. Skill and agent topology, and a policy for adopting third-party ones (vetting, pinning, review).
-3. CI and the automated review loop; branch protection and repo settings as code.
+3. The automated review loop. (CI, branch protection and repo settings as code are done: ADR-0003.)
 4. Cost and usage observability for agent sessions.
