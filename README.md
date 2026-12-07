@@ -33,6 +33,8 @@ All significant decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.
 
 Prerequisites: Terraform >= 1.10 (see `.terraform-version`) and the AWS CLI configured for IAM Identity Center (SSO). Do not use long-lived IAM user access keys.
 
+First-time AWS setup (Identity Center and the SSO profile) is in [`docs/runbooks/aws-bootstrap.md`](docs/runbooks/aws-bootstrap.md). Then:
+
 ```sh
 aws sso login --profile loosegrip-management
 export AWS_PROFILE=loosegrip-management

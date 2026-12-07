@@ -74,7 +74,7 @@ Each account needs a unique root email. Use `+` aliases of one address, kept **o
 
 ### Bootstrap order
 
-1. **Manual, documented, one-time** (cannot be Terraform before an org exists with identity): enable IAM Identity Center and create the human user and permission set; set root MFA and remove root access keys; enable cost-allocation tags. Each is recorded in a bootstrap runbook with a plan to shrink it.
+1. **Manual, documented, one-time** (cannot be Terraform before an org exists with identity): enable IAM Identity Center and create the human user and permission set; set root MFA and remove root access keys; enable cost-allocation tags. Each is recorded in [`docs/runbooks/aws-bootstrap.md`](../runbooks/aws-bootstrap.md) with a plan to shrink it. The Identity Center region is chosen once (it cannot be changed without deleting the instance): `us-east-1`.
 2. `management/organization` (local state): sub-OUs, accounts, SCPs, budget. Accounts are created with `close_on_deletion = false` and `prevent_destroy`.
 3. `loosegrip-shared-services/state-backend` (local state, via SSO): the S3 state bucket, replacing the management-account location in ADR-0002.
 4. Migrate every stack's state (`management/organization`, the state backend, and `github/loosegrip`) into the bucket with `terraform init -migrate-state`, then delete local state.
