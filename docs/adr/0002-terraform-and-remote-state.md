@@ -26,7 +26,7 @@ All infrastructure should be defined as code, reviewable in pull requests, and r
 Chosen option: Terraform (>= 1.10) with an S3 backend using native S3 locking (`use_lockfile = true`, no DynamoDB table).
 
 - Layout: `infrastructure/<account>/<stack>/`; each stack is its own root module with its own state key. The AWS provider is pinned with a pessimistic constraint and `.terraform.lock.hcl` is committed.
-- State bucket: created by `infrastructure/bootstrap/state-backend` in the management account, with versioning, default encryption, all public access blocked, TLS-only access, and `prevent_destroy`. That stack starts on local state and then migrates into the bucket it created. This is a one-time manual bootstrap.
+- State bucket: created by `infrastructure/bootstrap/state-backend` (location superseded: [ADR-0005](0005-aws-account-structure-billing-and-bootstrap.md) places it in the shared-services account, not the management account), with versioning, default encryption, all public access blocked, TLS-only access, and `prevent_destroy`. That stack starts on local state and then migrates into the bucket it created. This is a one-time manual bootstrap.
 - Backend configuration is passed as a partial config (`-backend-config=backend.hcl`) so bucket names and account IDs are not hard-coded into modules.
 - Authentication uses IAM Identity Center (SSO) sessions; no long-lived access keys.
 
