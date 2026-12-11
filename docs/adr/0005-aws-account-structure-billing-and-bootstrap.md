@@ -54,7 +54,7 @@ Names can be changed through the Account Management `PutAccountName` API (manage
 ### Billing and FinOps
 
 - Consolidated billing at the organization; one account per project environment gives per-project cost with no tagging dependency. The `Project` tag (already set by provider `default_tags`) is activated as a cost-allocation tag for finer cuts.
-- A monthly **organization budget with a low floor** (proposed: USD 10, a variable) with email alerts at 50% and 100% actual and 100% forecasted. Plain budgets only: they are free, and action-enabled budgets beyond the first two cost USD 0.10 per day each. Per-account budgets are added as accounts appear.
+- A monthly **organization budget with a USD 10 ceiling** (a variable; the goal is to spend less than this, not at least this) with email alerts at 50% and 100% actual and 100% forecasted. Plain budgets only: they are free, and action-enabled budgets beyond the first two cost USD 0.10 per day each. Per-account budgets are added as accounts appear.
 - Do not poll the Cost Explorer API (USD 0.01 per request). Use the console or a scheduled export.
 - Do not rely on Free Tier credits for member accounts.
 
