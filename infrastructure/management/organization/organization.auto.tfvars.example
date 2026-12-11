@@ -1,0 +1,3 @@
+# Copy to organization.auto.tfvars (git-ignored) and fill in. Never commit real values.
+account_email_local_part = "name"
+account_email_domain     = "example.com"
