@@ -23,5 +23,5 @@ Implementation state is not tracked by hand, because a hand-kept record drifts. 
 | [0001](0001-aws-organizational-unit-for-loosegrip.md) | Dedicated AWS Organizations OU for loosegrip | accepted |
 | [0002](0002-terraform-and-remote-state.md) | Terraform with S3 remote state for infrastructure as code | accepted |
 | [0003](0003-ci-and-repository-settings-as-code.md) | CI with GitHub Actions and repository settings as code | accepted |
-| [0004](0004-secret-and-leak-prevention-for-a-public-repo.md) | Layered secret and leak prevention for a public repository | proposed |
+| [0004](0004-secret-and-leak-prevention-for-a-public-repo.md) | Layered secret and leak prevention for a public repository | accepted |
 | [0005](0005-aws-account-structure-billing-and-bootstrap.md) | AWS account structure, billing isolation, and bootstrap order | accepted |
