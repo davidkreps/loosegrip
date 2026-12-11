@@ -32,7 +32,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-Review the plan: six creates for OUs and accounts, two policies, two attachments and one budget. Account creation can take a few minutes.
+Review the plan: three OUs, two accounts, two policies, two attachments and one budget (10 creates). Account creation can take a few minutes.
 
 ## Migrate to S3 state later
 
