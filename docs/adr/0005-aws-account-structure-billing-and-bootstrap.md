@@ -1,6 +1,6 @@
 # 0005. AWS account structure, billing isolation, and bootstrap order
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-06
 
 ## Context and problem statement
