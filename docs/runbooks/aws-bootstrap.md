@@ -28,7 +28,7 @@ Optional: rename this account from `management` to `loosegrip-management` (Accou
 Decide the region **before** you click: the primary Region cannot be changed afterwards, and changing it means deleting and recreating the instance ([docs](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html)). This repo uses **us-east-1** throughout.
 
 1. Switch the console to the chosen region.
-2. IAM Identity Center, Enable, choosing an **organization instance** (the recommended type for multi-account use, [docs](https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html)).
+2. IAM Identity Center, Enable, choosing an **organization instance** (the recommended type for multi-account use, [docs](https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html)) and a **single-Region** instance. Multi-Region needs a customer-managed multi-Region KMS key, which adds cost and complexity for no benefit at this scale.
 3. Settings, Authentication: require MFA at sign-in for all users, and allow only phishing-resistant or authenticator-app devices you actually own.
 
 ## 4. Create your user and access
@@ -71,9 +71,11 @@ Run these and confirm before applying any Terraform:
 ```sh
 aws organizations describe-organization --profile loosegrip-management   # FeatureSet should be ALL
 aws organizations list-accounts --profile loosegrip-management           # only the management account
-aws service-quotas get-service-quota --service-code organizations \
-  --quota-code L-29A0C5DF --profile loosegrip-management                 # account quota (code unverified)
+aws service-quotas list-service-quotas --service-code organizations \
+  --region us-east-1 --profile loosegrip-management                      # "Maximum number of accounts" (L-E619E033)
 ```
+
+Checked 2026-12-11: feature set `ALL`, SCPs enabled on the root, one account (the management account, already named `loosegrip-management`), Identity Center instance `ACTIVE`, account quota 10, no budgets yet.
 
 ## Next
 

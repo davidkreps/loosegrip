@@ -38,7 +38,7 @@ root (management account: org, billing, SCPs, Identity Center only)
         └── account <project>-prod     add -nonprod only when a concrete need exists
 ```
 
-The first project is the homepage, `loosegrip-web-prod`. The existing management account is currently named `management`; renaming it (for example to `loosegrip-management`) is a manual step in the bootstrap runbook.
+The first project is the homepage, `loosegrip-web-prod`. The management account has been renamed `loosegrip-management` (manual step in the bootstrap runbook).
 
 ### Naming
 
@@ -118,6 +118,6 @@ Checked 2026-12-06 against AWS and provider docs (search of official sources, no
 [Organizing your AWS environment](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html): the `<purpose>-<env>` naming examples.
 [AWS Control Tower pricing](https://aws.amazon.com/controltower/pricing/): no charge, but enabled services are billed.
 
-Unverified, to check read-only before the first apply (needs an SSO login): whether the organization has all features enabled (required for SCPs), the account quota, whether Identity Center is already enabled, and the Free Plan versus Paid Plan status of the management account. Not checked in this session: Route 53 and domain pricing, which arrive with the homepage.
+Verified read-only on 2026-12-11: all features enabled with SCPs available, account quota 10, Identity Center enabled as a single-Region organization instance in us-east-1, and the management account already renamed `loosegrip-management`. Still unverified: the Free Plan versus Paid Plan status of the management account. Not checked in this session: Route 53 and domain pricing, which arrive with the homepage.
 
 Follow-ups: the automated PR review loop on Bedrock with OIDC (open item 3), and `scripts/status`. Revisit this ADR if a project needs more than prod and nonprod, or if Control Tower becomes attractive.
