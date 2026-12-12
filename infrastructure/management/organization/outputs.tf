@@ -12,3 +12,8 @@ output "loosegrip_ou_arn" {
   description = "ARN of the loosegrip OU."
   value       = aws_organizations_organizational_unit.loosegrip.arn
 }
+
+output "account_ids" {
+  description = "Account IDs by key. Local use only: do not paste into the repository or issues."
+  value       = { for k, a in aws_organizations_account.this : k => a.id }
+}
