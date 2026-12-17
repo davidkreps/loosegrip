@@ -15,8 +15,9 @@ patterns=(
   'gh[pousr]_[A-Za-z0-9]{30,}'
   'github_pat_[A-Za-z0-9_]{30,}'
   'xox[abprs]-[A-Za-z0-9-]{10,}'
-  'arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:'
-  '(account[_-]?id|aws[_-]?account)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[0-9]{12}\b'
+  # Any standalone 12-digit number: an AWS account ID alone, in an ARN, or in a
+  # name such as a state bucket. Mirrors the aws-account-id rule in .gitleaks.toml.
+  '(^|[^0-9A-Za-z])[0-9]{12}([^0-9A-Za-z]|$)'
   'aws_secret_access_key[[:space:]]*[:=]'
 )
 
