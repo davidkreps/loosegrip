@@ -10,6 +10,11 @@ resource "aws_budgets_budget" "monthly" {
   limit_amount = tostring(var.budget_limit_usd)
   limit_unit   = "USD"
 
+  # Credits would offset real usage and hide it from the alerts.
+  cost_types {
+    include_credit = false
+  }
+
   notification {
     comparison_operator        = "GREATER_THAN"
     threshold                  = 50

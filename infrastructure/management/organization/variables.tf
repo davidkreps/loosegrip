@@ -1,3 +1,13 @@
+variable "organization_id" {
+  description = "ID of the existing organization, used once to import it. Kept out of the repository: set it in an untracked *.auto.tfvars file."
+  type        = string
+}
+
+variable "anomaly_monitor_arn" {
+  description = "ARN of the default Cost Anomaly Detection monitor, used once to import it. Contains the account ID: set it in an untracked *.auto.tfvars file."
+  type        = string
+}
+
 variable "ou_name" {
   description = "Name of the OU that houses all loosegrip accounts."
   type        = string

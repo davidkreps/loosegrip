@@ -25,6 +25,8 @@ locals {
 
 # Accounts are effectively permanent (closure is quota-limited), so Terraform never closes them.
 # `name` is ForceNew in the provider; renames go through the Account Management PutAccountName API.
+# `email` is also ForceNew; it is used once, at creation, so later plans need no personal data.
+# Change a root email through the console or the Account Management API.
 # `role_name` is only read at creation. The default OrganizationAccountAccessRole it creates is
 # the bootstrap path from the management account; day-to-day access is through Identity Center.
 resource "aws_organizations_account" "this" {
@@ -38,6 +40,6 @@ resource "aws_organizations_account" "this" {
 
   lifecycle {
     prevent_destroy = true
-    ignore_changes  = [name, role_name]
+    ignore_changes  = [name, email, role_name]
   }
 }

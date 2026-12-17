@@ -22,10 +22,18 @@ data "aws_iam_policy_document" "baseline" {
     actions   = ["*"]
     resources = ["*"]
 
+    # Denies long-term root credentials only. AssumeRoot sessions (root_access.tf) carry
+    # aws:AssumedRoot and stay usable, as in AWS's example for this key.
     condition {
-      test     = "StringLike"
+      test     = "ArnLike"
       variable = "aws:PrincipalArn"
       values   = ["arn:aws:iam::*:root"]
+    }
+
+    condition {
+      test     = "Null"
+      variable = "aws:AssumedRoot"
+      values   = ["true"]
     }
   }
 }
@@ -78,7 +86,7 @@ data "aws_iam_policy_document" "region_restriction" {
 
 resource "aws_organizations_policy" "baseline" {
   name        = "loosegrip-baseline"
-  description = "Deny leaving the organization, IAM access keys, and root user actions."
+  description = "Deny leaving the organization, IAM access keys, and long-term root credentials."
   type        = "SERVICE_CONTROL_POLICY"
   content     = data.aws_iam_policy_document.baseline.json
 }

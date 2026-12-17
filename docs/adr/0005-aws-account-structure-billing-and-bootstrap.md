@@ -62,11 +62,11 @@ Names can be changed through the Account Management `PutAccountName` API (manage
 
 - IAM Identity Center with an **organization instance** in the management account. No IAM users and no access keys, human or machine. Permission sets grant least privilege per account.
 - GitHub Actions authenticates through an OIDC provider in `loosegrip-shared-services`, with roles whose trust policy pins this repository and ref (extends ADR-0003). CI plan roles are read-only; applies stay human-run.
-- Root users of every account get MFA and no access keys.
+- The management account's root user has MFA and no access keys. Member accounts have no root credentials at all: centralized root access management (IAM `RootCredentialsManagement` and `RootSessions`) removes them and blocks recovery, and privileged root tasks run as short `AssumeRoot` sessions from the management account (amended 2026-12-17).
 
 ### Guardrails (initial, attached to the `loosegrip` OU)
 
-A few SCPs, each reviewed for lockout risk: deny leaving the organization, deny creating IAM user access keys, deny use of unused regions, and deny root-user actions in member accounts. SCPs do not apply to the management account, which is another reason to keep workloads out of it.
+A few SCPs, each reviewed for lockout risk: deny leaving the organization, deny creating IAM user access keys, deny use of unused regions, and deny use of long-term root credentials in member accounts (`AssumeRoot` sessions stay allowed). SCPs do not apply to the management account, which is another reason to keep workloads out of it.
 
 ### Account emails
 
@@ -118,6 +118,8 @@ Checked 2026-12-06 against AWS and provider docs (search of official sources, no
 [Organizing your AWS environment](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html): the `<purpose>-<env>` naming examples.
 [AWS Control Tower pricing](https://aws.amazon.com/controltower/pricing/): no charge, but enabled services are billed.
 
-Verified read-only on 2026-12-11: all features enabled with SCPs available, account quota 10, Identity Center enabled as a single-Region organization instance in us-east-1, and the management account already renamed `loosegrip-management`. Still unverified: the Free Plan versus Paid Plan status of the management account. Not checked in this session: Route 53 and domain pricing, which arrive with the homepage.
+Verified read-only on 2026-12-11: all features enabled with SCPs available, account quota 10, Identity Center enabled as a single-Region organization instance in us-east-1, and the management account already renamed `loosegrip-management`. Not checked in this session: Route 53 and domain pricing, which arrive with the homepage.
+
+Amended 2026-12-17: checked against the [`aws:AssumedRoot` condition key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) docs and AWS's [announcement of centralized root access](https://aws.amazon.com/blogs/aws/centrally-managing-root-access-for-customers-using-aws-organizations/). The management account is on the paid plan: a free-plan account upgrades automatically when it joins an organization ([free plan docs](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)).
 
 Follow-ups: the automated PR review loop on Bedrock with OIDC (open item 3), and `scripts/status`. Revisit this ADR if a project needs more than prod and nonprod, or if Control Tower becomes attractive.
