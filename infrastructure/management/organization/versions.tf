@@ -22,6 +22,9 @@ provider "aws" {
   # AWS Organizations is a global service homed in us-east-1.
   region = "us-east-1"
 
+  # Refuse to plan or apply against any other account, whatever AWS_PROFILE says.
+  allowed_account_ids = var.allowed_account_ids
+
   default_tags {
     tags = {
       Project   = "loosegrip"

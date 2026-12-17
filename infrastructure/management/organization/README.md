@@ -15,7 +15,7 @@ Accounts are never closed by Terraform (`close_on_deletion = false`, `prevent_de
 
 ## Variables you must supply
 
-Root emails are built as `<local>+<account-name>@<domain>`. The organization ID and the anomaly monitor ARN are used only by the `import` blocks. Copy `organization.auto.tfvars.example` to `organization.auto.tfvars` (git-ignored) and fill it in. Do not commit real values.
+Root emails are built as `<local>+<account-name>@<domain>`. The organization ID and the anomaly monitor ARN are used only by the `import` blocks. `allowed_account_ids` is the management account ID: the provider refuses to plan or apply in any other account, so a wrong `AWS_PROFILE` fails safely. Copy `organization.auto.tfvars.example` to `organization.auto.tfvars` (git-ignored) and fill it in. Do not commit real values.
 
 ## Imported resources
 
