@@ -59,6 +59,12 @@ resource "aws_s3_bucket_lifecycle_configuration" "state" {
 
     filter {}
 
+    # Each lock-file release leaves a delete marker; remove it once the
+    # versions behind it have expired.
+    expiration {
+      expired_object_delete_marker = true
+    }
+
     noncurrent_version_expiration {
       noncurrent_days = 365
     }

@@ -48,7 +48,7 @@ The repo is **public**. Never write secrets, account IDs, or ARNs into it; hooks
 
 ## Status and open items
 
-Not yet applied: the AWS stacks (`bootstrap/state-backend`, `management/organization`). Applied: the GitHub stack (local state until the S3 backend exists). The AWS Terraform is provisional and may be replaced. Open design questions to resolve, each with a recommendation from you and an ADR:
+Not yet applied: the AWS stacks (`management/organization`, then `loosegrip-shared-services/state-backend`). Applied: the GitHub stack (local state until the S3 backend exists). The AWS Terraform is provisional and may be replaced. Open design questions to resolve, each with a recommendation from you and an ADR:
 
 1. How child projects inherit this setup (shared plugin/marketplace vs. template repo vs. monorepo).
 2. Skill and agent topology, and a policy for adopting third-party ones (vetting, pinning, review).

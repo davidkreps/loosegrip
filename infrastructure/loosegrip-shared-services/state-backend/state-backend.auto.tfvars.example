@@ -1,0 +1,2 @@
+# Copy to state-backend.auto.tfvars (git-ignored) and fill in. Never commit real values.
+allowed_account_ids = ["<loosegrip-shared-services-account-id>"]

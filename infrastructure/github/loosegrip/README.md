@@ -27,7 +27,7 @@ terraform apply tfplan
 
 Review each plan: pass 1 shows `visibility private -> public`; pass 2 adds only the `security_and_analysis` block. Later applies need no flags.
 
-State is local (`terraform.tfstate`, git-ignored) until the S3 backend exists; it holds no secrets, only repository and ruleset IDs. When ADR-0002's bucket is applied, add a `backend.tf` as described in `bootstrap/state-backend/README.md` and run `terraform init -migrate-state`.
+State is local (`terraform.tfstate`, git-ignored) until the S3 backend exists; it holds no secrets, only repository and ruleset IDs. When the bucket exists, add a `backend.tf` with a partial `backend "s3"` block (key `github/loosegrip/terraform.tfstate`, as in [`loosegrip-shared-services/state-backend`](../../loosegrip-shared-services/state-backend/README.md)) and run `terraform init -backend-config=backend.hcl -migrate-state`. Never commit the bucket name.
 
 If an apply errors partway, re-run `plan` and `apply`; state reflects whatever succeeded.
 
