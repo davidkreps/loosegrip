@@ -10,3 +10,16 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # Keeps Terraform provider versions and lock files current. Dependabot does
+  # not update .terraform-version (the CLI pin used by CI); bump that by hand.
+  - package-ecosystem: terraform
+    directories:
+      - /infrastructure/*/*
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      terraform-providers:
+        patterns: ["*"]
