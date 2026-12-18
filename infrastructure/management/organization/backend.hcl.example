@@ -1,3 +1,4 @@
 # Copy to backend.hcl (git-ignored) and fill in the bucket from
-# `terraform output bucket_name` in infrastructure/bootstrap/state-backend.
-bucket = "loosegrip-terraform-state-<management-account-id>"
+# `terraform output bucket_name` in infrastructure/loosegrip-shared-services/state-backend.
+# Never commit the real name: it contains the account ID.
+bucket = "loosegrip-terraform-state-<loosegrip-shared-services-account-id>"

@@ -15,14 +15,17 @@ patterns=(
   'gh[pousr]_[A-Za-z0-9]{30,}'
   'github_pat_[A-Za-z0-9_]{30,}'
   'xox[abprs]-[A-Za-z0-9-]{10,}'
-  'arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:'
-  '(account[_-]?id|aws[_-]?account)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[0-9]{12}\b'
+  # Any standalone 12-digit number: an AWS account ID alone, in an ARN, or in a
+  # name such as a state bucket. Mirrors the aws-account-id rule in .gitleaks.toml,
+  # whose comment explains how a human allows a legitimate 12-digit number.
+  # This hook has no exceptions, so an agent cannot exempt itself.
+  '(^|[^0-9A-Za-z])[0-9]{12}([^0-9A-Za-z]|$)'
   'aws_secret_access_key[[:space:]]*[:=]'
 )
 
 for p in "${patterns[@]}"; do
   if grep -qiE -- "$p" <<<"$text"; then
-    echo "Blocked: content matches a secret/account-ID pattern ($p). This repo is public (ADR-0004). Use a variable, SSO config, or an untracked file instead." >&2
+    echo "Blocked: content matches a secret/account-ID pattern ($p). This repo is public (ADR-0004). Use a variable, SSO config, or an untracked file instead. If this is a legitimate 12-digit number that is not an account ID, stop and ask the human; see the aws-account-id rule in .gitleaks.toml." >&2
     exit 2
   fi
 done

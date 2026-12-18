@@ -7,15 +7,31 @@ useDefault = true
 
 # Project-specific: AWS account IDs are not secret per AWS, but they aid
 # targeting and do not belong in a public repo. Account IDs live in SSO
-# config and untracked backend.hcl, never in tracked files.
+# config and untracked backend.hcl and tfvars, never in tracked files.
+#
+# Any standalone 12-digit number is treated as an account ID, wherever it
+# appears: in an ARN, an assignment, or embedded in a name such as
+# loosegrip-terraform-state-<id>. An earlier version matched only ARNs and
+# `account_id = ...`, which missed the bucket-name case.
+#
+# False positives are expected: the rule cannot tell an account ID from any
+# other 12-digit number (an order number, a phone number, a timestamp).
+# When a finding is legitimately not an account ID:
+#   1. Check it really is not one. If it is, keep it out of git: use a
+#      variable set in an untracked *.auto.tfvars or backend.hcl instead.
+#   2. For a single line, add an inline `gitleaks:allow` comment that says
+#      why, e.g. `# gitleaks:allow: ISBN, not an account ID`.
+#   3. For a whole file or a recurring format, add a [[rules.allowlists]]
+#      entry below (paths or regexes), with a comment giving the reason.
+# Either way the exception is visible in the PR diff for review. The agent
+# write hook (.claude/hooks/block-secrets.sh) has no exceptions on purpose,
+# so an agent cannot exempt itself; a human makes the change.
 [[rules]]
-id = "aws-account-id-in-arn"
-description = "AWS account ID inside an ARN"
-regex = '''arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:\d{12}:'''
-keywords = ["arn:aws"]
+id = "aws-account-id"
+description = "Standalone 12-digit number (possible AWS account ID). See the comment in .gitleaks.toml for how to allow a legitimate one"
+regex = '''(?:^|[^0-9A-Za-z])(\d{12})(?:[^0-9A-Za-z]|$)'''
+secretGroup = 1
 
-[[rules]]
-id = "aws-account-id-assignment"
-description = "AWS account ID assigned to an account-ID-like name"
-regex = '''(?i)(account[_-]?id|aws[_-]?account)["']?\s*[:=]\s*["']?\d{12}\b'''
-keywords = ["account"]
+  # Provider checksums are hex and base64; a 12-digit run there is chance.
+  [[rules.allowlists]]
+  paths = ['''(^|/)\.terraform\.lock\.hcl$''']
