@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Write|Edit): block writes whose new content looks like a
-# secret or an AWS account identifier. Reads the hook JSON on stdin; exit 2
+# secret, an AWS account identifier, or an email address. Reads the hook JSON on stdin; exit 2
 # blocks and feeds stderr back to Claude. See ADR-0004.
 set -euo pipefail
 
@@ -29,3 +29,12 @@ for p in "${patterns[@]}"; do
     exit 2
   fi
 done
+
+# Email addresses are personal data (ADR-0004). Mirrors the email-address rule
+# in .gitleaks.toml: only no-reply and reserved example addresses pass.
+allowed_emails='^[^@]+@users\.noreply\.github\.com$|^noreply@(github|anthropic)\.com$|@example\.(com|org|net)$'
+emails=$(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}' <<<"$text" || true)
+if [ -n "$emails" ] && grep -viqE "$allowed_emails" <<<"$emails"; then
+  echo "Blocked: content contains an email address. This repo is public and email addresses are personal data (ADR-0004). Use a no-reply or example.com address, or stop and ask the human; see the email-address rule in .gitleaks.toml." >&2
+  exit 2
+fi
