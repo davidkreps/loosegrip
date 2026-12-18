@@ -26,11 +26,11 @@ What counts as sensitive here: credentials and keys; Terraform state and `backen
 
 Chosen option: 2, with gitleaks as the single scanner so rules are written once.
 
-1. **Agent layer** (`.claude/settings.json`): deny rules for reading `.env*`, keys, state, `backend.hcl`, `*.tfvars`, `~/.aws`, `~/.ssh`, `~/.config/gh`, and for destructive or outward commands (`git push --force`, `terraform apply/destroy`, `gh repo edit/delete`). A `PreToolUse` hook on `Write|Edit` blocks content that matches secret or account-ID patterns (`onFailure: "block"`).
-2. **Local git layer** (`.githooks/pre-commit`, enabled with `git config core.hooksPath .githooks`): `gitleaks git --staged`; refuses to commit if gitleaks is not installed.
-3. **CI layer** (required `ci` check): `gitleaks` over full history and tree on every PR and push, pinned and checksum-verified. This is the authoritative gate because local layers can be bypassed.
+1. **Agent layer** (`.claude/settings.json`): deny rules for reading `.env*`, keys, state, `backend.hcl`, `*.tfvars`, `~/.aws`, `~/.ssh`, `~/.config/gh`, and for destructive or outward commands (`git push --force`, `terraform apply/destroy`, `gh repo edit/delete`). A `PreToolUse` hook on `Write|Edit` blocks content that matches secret, account-ID or email patterns (`onFailure: "block"`).
+2. **Local git layer** (`.githooks/pre-commit`, enabled with `git config core.hooksPath .githooks`): `gitleaks git --staged`, plus a check that the author and committer emails are no-reply addresses; refuses to commit if gitleaks is not installed.
+3. **CI layer** (required `ci` check): `gitleaks` over full history and tree on every PR and push, pinned and checksum-verified, and the no-reply email check over the new commits. This is the authoritative gate because local layers can be bypassed.
 4. **GitHub layer** (in the ruleset stack): secret scanning, push protection, private vulnerability reporting, and restricted fork-PR workflow approval.
-5. **Project rules** in `.gitleaks.toml`: default rules plus AWS account-ID rules. Account IDs and other identifiers live in SSO config and untracked files.
+5. **Project rules** in `.gitleaks.toml`: default rules plus AWS account-ID and email-address rules. Only GitHub and Anthropic no-reply addresses and the reserved example domains are allowed. Account IDs and other identifiers live in SSO config and untracked files.
 6. **Order of operations:** these layers merge and are verified before the repository's visibility changes.
 
 ### Consequences
@@ -41,6 +41,15 @@ Chosen option: 2, with gitleaks as the single scanner so rules are written once.
 - Bad, because the hook's regexes can miss novel secret formats or false-positive. CI and gitleaks are the backstop; tune on evidence.
 - Bad, because the pre-commit hook needs a one-time per-clone setup and a local gitleaks install.
 - Neutral: the denies stop agents applying Terraform, so applies are run by David (consistent with CLAUDE.md authority boundaries).
+
+### Amendment 2026-12-18: email addresses
+
+An audit found a personal email in one place: the author field of the 2021 root commit, made in the GitHub web UI. No file content contained one, and no layer checked for emails or for commit metadata. Two checks were added:
+
+- An `email-address` gitleaks rule, mirrored in the agent hook, for file content.
+- `scripts/check-commit-emails.sh` for author and committer emails, which gitleaks does not scan. It runs in the pre-commit hook and in CI over the commits a PR or push adds. It never prints the offending address, because CI logs are public.
+
+The root commit is left as it is. Rewriting it would change every commit hash, needs a force-push that the `main` ruleset forbids, and would not remove it from GitHub, which keeps the old commits reachable through pull request refs. The address has been public since 2021. Keeping "Block command line pushes that expose my email" on in GitHub account settings is the account-side layer; it is a personal setting, not in this repo.
 
 ## Pros and cons of the options
 

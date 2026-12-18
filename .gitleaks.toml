@@ -35,3 +35,25 @@ secretGroup = 1
   # Provider checksums are hex and base64; a 12-digit run there is chance.
   [[rules.allowlists]]
   paths = ['''(^|/)\.terraform\.lock\.hcl$''']
+
+# Project-specific: email addresses are personal data and do not belong in a
+# public repo (ADR-0004). Only GitHub and Anthropic no-reply addresses and the
+# reserved example domains (RFC 2606) may be committed. Commit author and
+# committer emails are not file content, so gitleaks does not see them;
+# scripts/check-commit-emails.sh checks those. The agent write hook mirrors
+# this rule. Allow a legitimate address the same way as for account IDs above.
+[[rules]]
+id = "email-address"
+description = "Email address (personal data). Use a no-reply or example.com address; see the comment in .gitleaks.toml"
+regex = '''(?:^|[^A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})'''
+secretGroup = 1
+keywords = ["@"]
+
+  [[rules.allowlists]]
+  description = "No-reply and reserved example addresses identify no one"
+  regexTarget = "secret"
+  regexes = [
+    '''^[^@]+@users\.noreply\.github\.com$''',
+    '''^noreply@(github|anthropic)\.com$''',
+    '''@example\.(com|org|net)$''',
+  ]

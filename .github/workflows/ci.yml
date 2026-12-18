@@ -83,6 +83,12 @@ jobs:
         run: |
           ./gitleaks git --redact --no-banner --config .gitleaks.toml .
           ./gitleaks dir --redact --no-banner --config .gitleaks.toml .
+      # gitleaks scans content, not commit headers. Only new commits are checked:
+      # the 2021 root commit predates this rule and history is not rewritten.
+      - name: commit emails are no-reply
+        env:
+          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.event.after) }}
+        run: scripts/check-commit-emails.sh "$RANGE"
 
   # Single stable check name for the branch ruleset (ADR-0003) to require,
   # so adding or renaming jobs above never requires a ruleset change.
