@@ -1,0 +1,6 @@
+# Copy to organization.auto.tfvars (git-ignored) and fill in. Never commit real values.
+allowed_account_ids      = ["<management-account-id>"]
+account_email_local_part = "name"
+account_email_domain     = "example.com"
+organization_id          = "o-exampleid"
+anomaly_monitor_arn      = "arn:aws:ce::<management-account-id>:anomalymonitor/<monitor-id>"
