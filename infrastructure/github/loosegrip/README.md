@@ -17,7 +17,7 @@ terraform apply tfplan
 
 The repository is already public, which secret scanning requires on this plan. Its first apply needed two passes, because GitHub rejects enabling secret scanning on a private repository (`422`). That switch is gone now that it is not needed.
 
-State is local (`terraform.tfstate`, git-ignored) until the S3 backend exists; it holds no secrets, only repository and ruleset IDs. When ADR-0002's bucket is applied, add a `backend.tf` as described in `bootstrap/state-backend/README.md` and run `terraform init -migrate-state`.
+State is local (`terraform.tfstate`, git-ignored) until the S3 backend exists; it holds no secrets, only repository and ruleset IDs. When the bucket exists, add a `backend.tf` with a partial `backend "s3"` block (key `github/loosegrip/terraform.tfstate`, as in [`loosegrip-shared-services/state-backend`](../../loosegrip-shared-services/state-backend/README.md)) and run `terraform init -backend-config=backend.hcl -migrate-state`. Never commit the bucket name.
 
 If an apply errors partway, re-run `plan` and `apply`; state reflects whatever succeeded.
 

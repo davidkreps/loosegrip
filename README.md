@@ -15,10 +15,10 @@ This project is built in the open. Infrastructure, decisions, and process are al
 │   ├── adr/                  # Architecture Decision Records (start at docs/adr/README.md)
 │   └── harness/              # Inventory of agent tooling and its review dates
 └── infrastructure/
-    ├── bootstrap/
-    │   └── state-backend/    # One-time: S3 bucket for Terraform remote state
     ├── github/
     │   └── loosegrip/        # This repository's settings and `main` ruleset
+    ├── loosegrip-shared-services/
+    │   └── state-backend/    # S3 bucket for Terraform remote state
     └── management/
         └── organization/     # AWS Organizations: the `loosegrip` OU (and, later, its children)
 ```
@@ -49,8 +49,9 @@ git config core.hooksPath .githooks
 
 Then follow, in order:
 
-1. [`infrastructure/bootstrap/state-backend/README.md`](infrastructure/bootstrap/state-backend/README.md)
-2. [`infrastructure/management/organization/README.md`](infrastructure/management/organization/README.md)
+1. [`infrastructure/management/organization/README.md`](infrastructure/management/organization/README.md) (local state; creates the member accounts)
+2. [`infrastructure/loosegrip-shared-services/state-backend/README.md`](infrastructure/loosegrip-shared-services/state-backend/README.md) (in the shared-services account)
+3. Migrate every stack's state into the bucket, as each stack's README describes ([ADR-0005](docs/adr/0005-aws-account-structure-billing-and-bootstrap.md), bootstrap order)
 
 ## Security
 
