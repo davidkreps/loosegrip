@@ -4,28 +4,18 @@ Repository settings and the `main` branch ruleset for `davidkreps/loosegrip`, as
 
 Manages: the repository (adopted via `import`), secret scanning and push protection, Dependabot alerts and security updates, the Actions allowlist with SHA pinning enforced, default workflow permissions, and the `main` ruleset (PR required, squash-only, linear history, no force-push or deletion, `ci` check required from the GitHub Actions app, no bypass actors).
 
-## First apply
-
-**The first apply makes the repository public.** That is deliberate, irreversible in practice, and the last step of the leak-prevention plan. Before you run it, check that the PRs for ADR-0004 are merged and CI is green on `main`.
+## Apply
 
 Applies are run by a human (agents are denied `terraform apply`). Needs a GitHub token with admin on the repository; see "Token" below.
 
-Secret scanning cannot be enabled while the repository is private (GitHub returns `422 Secret scanning is not available for this repository`), so the first apply is in two passes:
-
 ```sh
-export GITHUB_TOKEN=$(gh auth token)   # see "Token" below
+export GITHUB_TOKEN=...   # see "Token" below
 terraform init
-
-# Pass 1: make the repo public, create the ruleset and the other settings
-terraform plan  -var enable_secret_scanning=false -out=tfplan
-terraform apply tfplan
-
-# Pass 2: now public, enable secret scanning and push protection
-terraform plan  -out=tfplan
+terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-Review each plan: pass 1 shows `visibility private -> public`; pass 2 adds only the `security_and_analysis` block. Later applies need no flags.
+The repository is already public, which secret scanning requires on this plan. Its first apply needed two passes, because GitHub rejects enabling secret scanning on a private repository (`422`). That switch is gone now that it is not needed.
 
 State is local (`terraform.tfstate`, git-ignored) until the S3 backend exists; it holds no secrets, only repository and ruleset IDs. When the bucket exists, add a `backend.tf` with a partial `backend "s3"` block (key `github/loosegrip/terraform.tfstate`, as in [`loosegrip-shared-services/state-backend`](../../loosegrip-shared-services/state-backend/README.md)) and run `terraform init -backend-config=backend.hcl -migrate-state`. Never commit the bucket name.
 
